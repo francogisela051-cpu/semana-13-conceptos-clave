@@ -1,0 +1,13 @@
+[
+  {
+    "fullName": "Laura Gómez",
+    "age": 16,
+    "phone": "3001234567",
+    "email": "laura.gomez@correo.com",
+    "community": "El Progreso",
+    "workshop": "Uso responsable de IA",
+    "schedule": "Tarde",
+    "comments": "Deseo practicar desde mi celular.",
+    "createdAt": "Ejemplo académico"
+  }
+]

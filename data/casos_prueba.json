@@ -1,0 +1,44 @@
+[
+  {
+    "id": 1,
+    "campo": "fullName",
+    "valor": "",
+    "esperado": "Debe mostrar error por campo obligatorio"
+  },
+  {
+    "id": 2,
+    "campo": "fullName",
+    "valor": "A",
+    "esperado": "Debe mostrar error por longitud mínima"
+  },
+  {
+    "id": 3,
+    "campo": "age",
+    "valor": "10",
+    "esperado": "Debe mostrar error por edad mínima"
+  },
+  {
+    "id": 4,
+    "campo": "phone",
+    "valor": "300abc",
+    "esperado": "Debe mostrar error porque contiene letras"
+  },
+  {
+    "id": 5,
+    "campo": "phone",
+    "valor": "3001234567",
+    "esperado": "Debe aceptarse"
+  },
+  {
+    "id": 6,
+    "campo": "email",
+    "valor": "correo.com",
+    "esperado": "Debe mostrar error por formato inválido"
+  },
+  {
+    "id": 7,
+    "campo": "email",
+    "valor": "estudiante@correo.com",
+    "esperado": "Debe aceptarse"
+  }
+]

@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Semana 13 | Formularios, datos y UX</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="hero__content">
+      <p class="eyebrow">Modulo 2 - Validacion, correccion y presentacion de proyectos</p>
+      <h1>Laboratorio de formularios confiables</h1>
+      <p class="hero__text">
+        Practica validacion de formularios, integridad de datos y experiencia de usuario mediante
+        una pagina de inscripcion a talleres comunitarios.
+      </p>
+      <a class="button button--secondary" href="#formulario">Iniciar practica</a>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="card learning-card" aria-labelledby="objetivo-title">
+      <h2 id="objetivo-title">Que se busca desarrollar en clase</h2>
+      <div class="grid grid--three">
+        <article class="mini-card">
+          <h3>Validacion</h3>
+          <p>Comprobar que cada dato cumpla reglas antes de aceptar el registro.</p>
+        </article>
+        <article class="mini-card">
+          <h3>Integridad de datos</h3>
+          <p>Evitar datos vacios, incompletos, incoherentes o imposibles de usar.</p>
+        </article>
+        <article class="mini-card">
+          <h3>UX</h3>
+          <p>Guiar al usuario con instrucciones, mensajes claros y una interfaz facil de entender.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="card checklist" aria-labelledby="reto-title">
+      <h2 id="reto-title">Reto de observacion antes de programar</h2>
+      <ol>
+        <li>Intenta enviar el formulario vacio.</li>
+        <li>Escribe un telefono con letras.</li>
+        <li>Usa una edad menor de 14.</li>
+        <li>Prueba un correo sin arroba.</li>
+        <li>Corrige los datos y observa el mensaje final.</li>
+      </ol>
+      <p class="note">Pregunta clave: que debe hacer el sistema para ayudar al usuario sin hacerlo sentir perdido?</p>
+    </section>
+
+    <section class="card form-section" id="formulario" aria-labelledby="form-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Practica central</p>
+          <h2 id="form-title">Formulario de inscripcion a talleres rurales</h2>
+        </div>
+        <span class="badge">HTML + CSS + JS</span>
+      </div>
+
+      <div id="globalMessage" class="global-message" aria-live="polite"></div>
+
+      <form id="registrationForm" class="form" novalidate>
+        <fieldset>
+          <legend>Datos personales</legend>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="fullName">Nombre completo</label>
+              <input
+                id="fullName"
+                name="fullName"
+                type="text"
+                autocomplete="name"
+                placeholder="Ejemplo: Laura Gomez"
+                minlength="3"
+                maxlength="60"
+                required
+                aria-describedby="fullNameHelp fullNameError"
+              />
+              <small id="fullNameHelp">Minimo 3 caracteres. Usa nombres y apellidos reales.</small>
+              <p id="fullNameError" class="error-message"></p>
+            </div>
+
+            <div class="field">
+              <label for="age">Edad</label>
+              <input
+                id="age"
+                name="age"
+                type="number"
+                placeholder="Ejemplo: 16"
+                min="14"
+                max="99"
+                required
+                aria-describedby="ageHelp ageError"
+              />
+              <small id="ageHelp">La edad debe ser mayor o igual a 14.</small>
+              <p id="ageError" class="error-message"></p>
+            </div>
+
+            <div class="field">
+              <label for="phone">Celular</label>
+              <input
+                id="phone"
+                name="phone"
+                type="tel"
+                inputmode="numeric"
+                placeholder="Ejemplo: 3001234567"
+                maxlength="10"
+                required
+                aria-describedby="phoneHelp phoneError"
+              />
+              <small id="phoneHelp">Debe tener exactamente 10 digitos numericos.</small>
+              <p id="phoneError" class="error-message"></p>
+            </div>
+
+            <div class="field">
+              <label for="email">Correo electronico</label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                autocomplete="email"
+                placeholder="Ejemplo: estudiante@correo.com"
+                required
+                aria-describedby="emailHelp emailError"
+              />
+              <small id="emailHelp">Usa un correo con formato valido.</small>
+              <p id="emailError" class="error-message"></p>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Datos del taller</legend>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="community">Vereda o barrio</label>
+              <input
+                id="community"
+                name="community"
+                type="text"
+                placeholder="Ejemplo: El Progreso"
+                maxlength="50"
+                required
+                aria-describedby="communityHelp communityError"
+              />
+              <small id="communityHelp">Indica el lugar desde donde participas.</small>
+              <p id="communityError" class="error-message"></p>
+            </div>
+
+            <div class="field">
+              <label for="workshop">Taller seleccionado</label>
+              <select id="workshop" name="workshop" required aria-describedby="workshopHelp workshopError">
+                <option value="">Selecciona una opcion</option>
+                <option value="Agricultura sostenible">Agricultura sostenible</option>
+                <option value="Programacion web inicial">Programacion web inicial</option>
+                <option value="Uso responsable de IA">Uso responsable de IA</option>
+                <option value="Emprendimiento digital">Emprendimiento digital</option>
+              </select>
+              <small id="workshopHelp">Elige un taller de interes.</small>
+              <p id="workshopError" class="error-message"></p>
+            </div>
+
+            <div class="field">
+              <label for="schedule">Horario preferido</label>
+              <select id="schedule" name="schedule" required aria-describedby="scheduleHelp scheduleError">
+                <option value="">Selecciona una opcion</option>
+                <option value="Manana">Manana</option>
+                <option value="Tarde">Tarde</option>
+                <option value="Fin de semana">Fin de semana</option>
+              </select>
+              <small id="scheduleHelp">Selecciona el horario mas conveniente.</small>
+              <p id="scheduleError" class="error-message"></p>
+            </div>
+
+            <div class="field field--full">
+              <label for="comments">Observaciones o necesidades de apoyo</label>
+              <textarea
+                id="comments"
+                name="comments"
+                rows="4"
+                maxlength="180"
+                placeholder="Ejemplo: Necesito apoyo para conectarme desde celular."
+                aria-describedby="commentsHelp commentsCounter commentsError"
+              ></textarea>
+              <small id="commentsHelp">Campo opcional. Maximo 180 caracteres.</small>
+              <small id="commentsCounter" class="counter">0 / 180</small>
+              <p id="commentsError" class="error-message"></p>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="field checkbox-field">
+          <input id="terms" name="terms" type="checkbox" required aria-describedby="termsError" />
+          <label for="terms">Confirmo que la informacion ingresada es correcta y autorizo su uso academico.</label>
+          <p id="termsError" class="error-message"></p>
+        </div>
+
+        <div class="actions">
+          <button class="button" type="submit">Enviar inscripcion</button>
+          <button class="button button--ghost" type="reset">Limpiar formulario</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card" aria-labelledby="records-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Datos guardados localmente</p>
+          <h2 id="records-title">Registros aceptados</h2>
+        </div>
+        <div class="actions actions--compact">
+          <button id="loadExampleBtn" class="button button--ghost" type="button">Cargar ejemplo</button>
+          <button id="exportBtn" class="button button--ghost" type="button">Exportar JSON</button>
+          <button id="clearRecordsBtn" class="button button--danger" type="button">Borrar registros</button>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Edad</th>
+              <th>Celular</th>
+              <th>Correo</th>
+              <th>Taller</th>
+              <th>Fecha</th>
+            </tr>
+          </thead>
+          <tbody id="recordsTableBody">
+            <tr>
+              <td colspan="6">Aun no hay registros aceptados.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Los datos se guardan en localStorage del navegador. No se envian a un servidor real.</p>
+    </section>
+
+    <section class="card research" aria-labelledby="research-title">
+      <h2 id="research-title">Preguntas para investigar</h2>
+      <ul>
+        <li>Por que la validacion del lado del cliente no es suficiente en sistemas reales?</li>
+        <li>Que diferencia existe entre validacion, sanitizacion e integridad de datos?</li>
+        <li>Como puede un mensaje de error mejorar o empeorar la experiencia del usuario?</li>
+        <li>Que criterios de accesibilidad deberia cumplir un formulario web?</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Semana 13 - Actividad individual: conceptos clave + quiz + mapa conceptual.</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
