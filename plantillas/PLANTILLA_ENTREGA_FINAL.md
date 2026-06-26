@@ -2,9 +2,9 @@
 
 ## Datos
 
-Nombre del estudiante: ____________________________
+Nombre del estudiante: GISELA FRANCO 
 Grupo: ____________________________
-Fecha: ____________________________
+Fecha:_25 JUNIO _2026 _______
 
 ## Evidencias incluidas
 
